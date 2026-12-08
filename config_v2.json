@@ -81,7 +81,7 @@
     ]
   },
   "sponsor": {
-    "enabled": false,
+    "enabled": true,
     "name": "Searchly",
     "tagline": "Search anything, faster",
     "description": "A fast, clean search app with no clutter. Made by the same team.",
