@@ -300,11 +300,12 @@
         "title": "WeLib",
         "enabled": true,
         "parser": "WeLib",
-        "base_url": "https://welib.org",
+        "base_url": "https://welib.gl",
         "search_path": "/search?q={SEARCH_QUERY}",
         "direct_download": true,
         "gated": true,
         "mirrors": [
+          "https://welib.gl",
           "https://welib.org",
           "https://welib.st"
         ],

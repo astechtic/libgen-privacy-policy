@@ -1173,6 +1173,22 @@
                     });
                 }
             }
+            // Current layout (welib.gl, late 2026): one .book-card per result.
+            if (!books.length) {
+                for (const card of document.querySelectorAll('.book-card')) {
+                    const a = card.querySelector('a[href*="/md5/"]');
+                    if (!a) continue;
+                    const img = card.querySelector('img');
+                    const meta = clean(card.querySelector('.overflow-x-auto')?.textContent);
+                    push({
+                        title: clean(card.querySelector('h2, h3')?.textContent || img?.getAttribute('data-title')),
+                        link: abs(a.getAttribute('href'), base),
+                        image: abs(img?.getAttribute('src') || img?.getAttribute('data-src') || '', base),
+                        author: clean(card.querySelector('a[href*="/search?q="]')?.textContent || img?.getAttribute('data-author')),
+                        info: meta.replace(/^[·\s]+/, ''),
+                    });
+                }
+            }
             if (!books.length) {
                 for (const a of document.querySelectorAll('a[href*="/md5/"], a[href*="/book/"], a[href*="/item/"]')) {
                     const link = abs(a.getAttribute('href'), base);
