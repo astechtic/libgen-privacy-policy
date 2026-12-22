@@ -372,20 +372,6 @@
         "tip": "Every word must appear, so keep it short. \"vogue -uk\" leaves out UK issues. Months and years work: \"forbes 2026\"."
       },
       {
-        "key": "mangadex",
-        "title": "MangaDex",
-        "enabled": true,
-        "parser": "kotatsu",
-        "kotatsu_source": "MANGADEX",
-        "base_url": "https://mangadex.org",
-        "direct_download": false,
-        "media": "manga",
-        "mirrors": [
-          "https://mangadex.org"
-        ],
-        "tip": "Big multi-language library with official and fan translations. Search by title in any language: \"one piece\", \"kimetsu no yaiba\"."
-      },
-      {
         "key": "webtoons_en",
         "title": "Webtoons",
         "enabled": true,
@@ -470,34 +456,6 @@
         "tip": "English scans with fast updates."
       },
       {
-        "key": "mangafire",
-        "title": "MangaFire",
-        "enabled": true,
-        "parser": "kotatsu",
-        "kotatsu_source": "MANGAFIRE_EN",
-        "base_url": "https://mangafire.to",
-        "direct_download": false,
-        "media": "manga",
-        "mirrors": [
-          "https://mangafire.to"
-        ],
-        "tip": "Huge English catalogue of manga, manhwa and manhua."
-      },
-      {
-        "key": "asurascans",
-        "title": "Asura Scans",
-        "enabled": true,
-        "parser": "kotatsu",
-        "kotatsu_source": "ASURASCANS",
-        "base_url": "https://asurascans.com",
-        "direct_download": false,
-        "media": "manga",
-        "mirrors": [
-          "https://asurascans.com"
-        ],
-        "tip": "Popular manhwa scanlation group."
-      },
-      {
         "key": "flamecomics",
         "title": "Flame Comics",
         "enabled": true,
@@ -510,6 +468,76 @@
           "https://flamecomics.xyz"
         ],
         "tip": "Manhwa scanlation group with frequent releases."
+      },
+      {
+        "key": "mangafreak",
+        "title": "MangaFreak",
+        "enabled": true,
+        "parser": "kotatsu",
+        "kotatsu_source": "MANGAFREAK",
+        "base_url": "https://ww2.mangafreak.me",
+        "direct_download": false,
+        "media": "manga",
+        "mirrors": [
+          "https://ww2.mangafreak.me"
+        ],
+        "tip": "Large library of popular manga with full chapter runs. Search the series name: \"berserk\", \"chainsaw man\"."
+      },
+      {
+        "key": "mangataro",
+        "title": "Mangataro",
+        "enabled": true,
+        "parser": "kotatsu",
+        "kotatsu_source": "MANGATARO",
+        "base_url": "https://mangataro.org",
+        "direct_download": false,
+        "media": "manga",
+        "mirrors": [
+          "https://mangataro.org"
+        ],
+        "tip": "Big English manga catalog, updated often. Search the series name: \"jujutsu kaisen\", \"solo leveling\"."
+      },
+      {
+        "key": "chikari",
+        "title": "Chikari",
+        "enabled": true,
+        "parser": "kotatsu",
+        "kotatsu_source": "CHIKARI",
+        "base_url": "https://chikari.moe",
+        "direct_download": false,
+        "media": "manga",
+        "mirrors": [
+          "https://chikari.moe"
+        ],
+        "tip": "Manga, manhwa and manhua with long chapter lists. Search the series name: \"chainsaw man\", \"one punch man\"."
+      },
+      {
+        "key": "demonicscans",
+        "title": "DemonicScans",
+        "enabled": true,
+        "parser": "kotatsu",
+        "kotatsu_source": "DEMONICSCANS",
+        "base_url": "https://demonicscans.org",
+        "direct_download": false,
+        "media": "manga",
+        "mirrors": [
+          "https://demonicscans.org"
+        ],
+        "tip": "Popular manga and manhwa in English. Search the series name: \"jujutsu kaisen\", \"berserk\"."
+      },
+      {
+        "key": "mangaread",
+        "title": "MangaRead",
+        "enabled": true,
+        "parser": "kotatsu",
+        "kotatsu_source": "MANGAREAD",
+        "base_url": "https://www.mangaread.org",
+        "direct_download": false,
+        "media": "manga",
+        "mirrors": [
+          "https://www.mangaread.org"
+        ],
+        "tip": "Manga and webtoons in English. Search the series name: \"chainsaw man\", \"solo leveling\"."
       }
     ],
     "try_searches": [
