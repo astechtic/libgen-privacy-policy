@@ -98,13 +98,11 @@
         "title": "AnnasArchive",
         "enabled": true,
         "parser": "AnnasArchive",
-        "base_url": "https://annas-archive.gl",
+        "base_url": "https://annas-archive.mx",
         "search_path": "/search?index=&page=1&sort=&display=table&q={SEARCH_QUERY}",
         "direct_download": false,
         "mirrors": [
-          "https://annas-archive.gl",
-          "https://annas-archive.pk",
-          "https://annas-archive.gd"
+          "https://annas-archive.mx"
         ],
         "media": "book",
         "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query.",
