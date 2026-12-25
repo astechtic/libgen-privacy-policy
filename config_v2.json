@@ -94,24 +94,31 @@
   "search": {
     "sources": [
       {
-        "key": "annasArchive",
-        "title": "AnnasArchive",
+        "key": "libgenGs",
+        "title": "LibgenGs",
         "enabled": true,
-        "parser": "AnnasArchive",
-        "base_url": "https://annas-archive.mx",
-        "search_path": "/search?index=&page=1&sort=&display=table&q={SEARCH_QUERY}",
+        "parser": "LibgenGs",
+        "base_url": "https://libgen.li",
+        "search_path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=t&columns%5B%5D=a&columns%5B%5D=s&columns%5B%5D=y&columns%5B%5D=p&columns%5B%5D=i&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc",
         "direct_download": false,
         "mirrors": [
-          "https://annas-archive.mx"
+          "https://libgen.li",
+          "https://libgen.gs",
+          "https://libgen.vg",
+          "https://libgen.la",
+          "https://libgen.bz"
         ],
         "media": "book",
         "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query.",
         "modes": {
           "author": {
-            "path": "/search?index=&page=1&sort=&display=table&q=&termtype_1=author&termval_1={SEARCH_QUERY}"
+            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=a&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
           },
           "title": {
-            "path": "/search?index=&page=1&sort=&display=table&q=&termtype_1=title&termval_1={SEARCH_QUERY}"
+            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=t&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
+          },
+          "isbn": {
+            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=i&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
           }
         }
       },
@@ -197,31 +204,24 @@
         "tip": "Title or topic, for free PDFs."
       },
       {
-        "key": "libgenGs",
-        "title": "LibgenGs",
-        "enabled": true,
-        "parser": "LibgenGs",
-        "base_url": "https://libgen.li",
-        "search_path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=t&columns%5B%5D=a&columns%5B%5D=s&columns%5B%5D=y&columns%5B%5D=p&columns%5B%5D=i&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc",
+        "key": "annasArchive",
+        "title": "AnnasArchive",
+        "enabled": false,
+        "parser": "AnnasArchive",
+        "base_url": "https://annas-archive.mx",
+        "search_path": "/search?index=&page=1&sort=&display=table&q={SEARCH_QUERY}",
         "direct_download": false,
         "mirrors": [
-          "https://libgen.li",
-          "https://libgen.gs",
-          "https://libgen.vg",
-          "https://libgen.la",
-          "https://libgen.bz"
+          "https://annas-archive.mx"
         ],
         "media": "book",
         "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query.",
         "modes": {
           "author": {
-            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=a&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
+            "path": "/search?index=&page=1&sort=&display=table&q=&termtype_1=author&termval_1={SEARCH_QUERY}"
           },
           "title": {
-            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=t&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
-          },
-          "isbn": {
-            "path": "/index.php?req={SEARCH_QUERY}&columns%5B%5D=i&objects%5B%5D=f&topics%5B%5D=l&topics%5B%5D=c&topics%5B%5D=f&topics%5B%5D=a&topics%5B%5D=m&topics%5B%5D=r&topics%5B%5D=s&res=50&covers=on&showch=on&filesuns=all&curtab=f&order=year&ordermode=desc"
+            "path": "/search?index=&page=1&sort=&display=table&q=&termtype_1=title&termval_1={SEARCH_QUERY}"
           }
         }
       },
