@@ -95,7 +95,7 @@
     "sources": [
       {
         "key": "welib",
-        "title": "WeLib",
+        "title": "WeLib (Anna's Archive)",
         "enabled": true,
         "parser": "WeLib",
         "base_url": "https://welib.gl",
@@ -111,25 +111,8 @@
         "tip": "Title, author or ISBN. The book opens on WeLib in your browser."
       },
       {
-        "key": "zlibrary",
-        "title": "Zlibrary",
-        "enabled": true,
-        "parser": "Zlibrary",
-        "base_url": "https://z-lib.id",
-        "search_path": "/s?q={SEARCH_QUERY}",
-        "direct_download": false,
-        "mirrors": [
-          "https://z-lib.id",
-          "https://1lib.sk",
-          "https://z-lib.gd",
-          "https://articles.sk"
-        ],
-        "media": "book",
-        "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query."
-      },
-      {
         "key": "zlibrarySk",
-        "title": "Z-Library",
+        "title": "Z-Library Official",
         "enabled": true,
         "parser": "Zlibrary",
         "base_url": "https://z-library.sk",
@@ -140,6 +123,23 @@
           "https://z-library.sk",
           "https://z-lib.sk",
           "https://z-library.im"
+        ],
+        "media": "book",
+        "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query."
+      },
+      {
+        "key": "zlibrary",
+        "title": "Zlibrary (Libgen.li Old)",
+        "enabled": true,
+        "parser": "Zlibrary",
+        "base_url": "https://z-lib.id",
+        "search_path": "/s?q={SEARCH_QUERY}",
+        "direct_download": false,
+        "mirrors": [
+          "https://z-lib.id",
+          "https://1lib.sk",
+          "https://z-lib.gd",
+          "https://articles.sk"
         ],
         "media": "book",
         "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query."
@@ -219,7 +219,7 @@
       {
         "key": "pdfRoom",
         "title": "PdfRoom",
-        "enabled": true,
+        "enabled": false,
         "parser": "PdfRoom",
         "base_url": "https://pdfroom.com",
         "search_path": "/search?query={SEARCH_QUERY}",
