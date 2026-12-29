@@ -128,6 +128,45 @@
         "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query."
       },
       {
+        "key": "zlibrarySk",
+        "title": "Z-Library",
+        "enabled": true,
+        "parser": "Zlibrary",
+        "base_url": "https://z-library.sk",
+        "search_path": "/s/{SEARCH_QUERY}",
+        "direct_download": false,
+        "gated": true,
+        "mirrors": [
+          "https://z-library.sk",
+          "https://z-lib.sk",
+          "https://z-library.im"
+        ],
+        "media": "book",
+        "tip": "Title, author or ISBN. Pick format, language and year in Filters, not in the query."
+      },
+      {
+        "key": "memoryoftheworld",
+        "title": "Memory of the World",
+        "enabled": true,
+        "parser": "MemoryOfTheWorld",
+        "base_url": "https://library.memoryoftheworld.org",
+        "search_path": "/search/all/{SEARCH_QUERY}",
+        "direct_download": false,
+        "mirrors": [
+          "https://library.memoryoftheworld.org"
+        ],
+        "media": "book",
+        "tip": "Theory, politics, art and humanities. Title or author: \"capital marx\", \"orwell\".",
+        "modes": {
+          "author": {
+            "path": "/search/authors/{SEARCH_QUERY}"
+          },
+          "title": {
+            "path": "/search/titles/{SEARCH_QUERY}"
+          }
+        }
+      },
+      {
         "key": "googlesearch",
         "title": "Google Search",
         "enabled": true,
