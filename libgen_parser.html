@@ -1245,9 +1245,21 @@
     // Files and covers live at origin + library_url + dir_path + file_name and
     // download without any auth (direct EPUB/PDF/MOBI links).
     // The search endpoints answer 403 to requests without a Referer and to
-    // bot-like User-Agents, so send both. /book/<id> has no such check, which
-    // is why results link there for the details page.
+    // bot-like User-Agents, so send both.
+    // The source is direct-download (`direct_download: true`): the app has no
+    // details flow for it, so each result's `link` is the book file itself
+    // (best format by FORMAT_ORDER), falling back to the site's book page.
     class MemoryOfTheWorld {
+        static get FORMAT_ORDER() { return ['EPUB', 'PDF', 'MOBI', 'AZW3', 'DJVU']; }
+
+        static bestFile(files) {
+            const rank = f => {
+                const i = MemoryOfTheWorld.FORMAT_ORDER.indexOf(f.format);
+                return i < 0 ? MemoryOfTheWorld.FORMAT_ORDER.length : i;
+            };
+            return [...files].sort((a, b) => rank(a) - rank(b))[0] || null;
+        }
+
         static headers(origin) {
             return {
                 'Referer': `${origin}/`,
@@ -1308,7 +1320,8 @@
             const lang = (book.languages || []).filter(Boolean).join(', ');
             if (lang) parts.push(`language: ${lang}`);
             if (files.length) parts.push(`type: ${files.map(f => f.format).join(', ')}`);
-            if (files[0]?.size) parts.push(`size: ${files[0].size}`);
+            const best = MemoryOfTheWorld.bestFile(files);
+            if (best?.size) parts.push(`size: ${best.size}`);
             return parts.join(' · ');
         }
 
@@ -1344,11 +1357,14 @@
                 if (!title || !id || seen.has(id)) continue;
                 seen.add(id);
                 const files = MemoryOfTheWorld.files(origin, b);
+                const best = MemoryOfTheWorld.bestFile(files);
                 books.push({
                     title,
                     author: (b.authors || []).map(clean).filter(Boolean).join(', '),
                     image: b.cover_url ? MemoryOfTheWorld.fileUrl(origin, b.library_url, b.cover_url) : '',
-                    link: `${origin}/book/${encodeURIComponent(id)}`,
+                    link: best ? best.url : `${origin}/#/book/${encodeURIComponent(id)}`,
+                    // Every format's direct link, best first.
+                    mirrors: best ? [best.url, ...files.filter(f => f !== best).map(f => f.url)] : [],
                     bookId: id,
                     bookIdMD5: id,
                     publisher: clean(b.publisher),
@@ -1359,8 +1375,8 @@
             return books;
         }
 
-        // resData is the /book/<id> JSON. If the app hands over something
-        // else (an HTML shell), return the page itself as the only mirror.
+        // Not used while the source is direct-download; kept for API parity.
+        // Reads /book/<id> JSON if given, else returns the URL as the mirror.
         getBookInfo(resData, url, baseUrl) {
             const origin = MemoryOfTheWorld.origin(baseUrl || url);
             let book = null;

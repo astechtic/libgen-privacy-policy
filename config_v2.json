@@ -151,7 +151,7 @@
         "parser": "MemoryOfTheWorld",
         "base_url": "https://library.memoryoftheworld.org",
         "search_path": "/search/all/{SEARCH_QUERY}",
-        "direct_download": false,
+        "direct_download": true,
         "mirrors": [
           "https://library.memoryoftheworld.org"
         ],
